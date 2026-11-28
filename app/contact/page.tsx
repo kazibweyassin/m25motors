@@ -5,15 +5,57 @@ import { WorkshopMap } from "@/components/workshop-map";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { getWhatsAppHref, siteConfig } from "@/lib/site";
 
-export const metadata = createPageMetadata(
-  `Contact a ${siteConfig.location} Mechanic`,
-  `Contact ${siteConfig.businessName} in ${siteConfig.location} about car servicing, diagnostics or repairs. Workshop: Timberlog Lane, ${siteConfig.postalCode}. Call or WhatsApp to arrange a visit.`,
-  "/contact",
-);
+export const metadata = createPageMetadata({
+  title: `Contact a ${siteConfig.location} Mechanic`,
+  description: `Contact ${siteConfig.businessName} in ${siteConfig.location} about car servicing, diagnostics or repairs. Workshop: Timberlog Lane, ${siteConfig.postalCode}. Call or WhatsApp to arrange a visit.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${siteConfig.siteUrl}/contact#webpage`,
+    name: `Contact ${siteConfig.businessName}`,
+    description: `Contact ${siteConfig.businessName} in ${siteConfig.location} about car servicing, diagnostics or repairs.`,
+    url: `${siteConfig.siteUrl}/contact`,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+    about: { "@id": `${siteConfig.siteUrl}/#business` },
+    mainEntity: {
+      "@type": "AutoRepair",
+      "@id": `${siteConfig.siteUrl}/#business`,
+      name: siteConfig.businessName,
+      url: siteConfig.siteUrl,
+      telephone: siteConfig.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: siteConfig.streetAddress,
+        addressLocality: siteConfig.location,
+        addressRegion: siteConfig.region,
+        postalCode: siteConfig.postalCode,
+        addressCountry: "GB",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: siteConfig.phone,
+        contactType: "customer service",
+        areaServed: "GB",
+        availableLanguage: "en-GB",
+      },
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Contact", item: `${siteConfig.siteUrl}/contact` },
+      ],
+    },
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema).replace(/</g, "\\u003c") }} />
           <SectionHeading
         as="h1"
         eyebrow="Contact & booking"

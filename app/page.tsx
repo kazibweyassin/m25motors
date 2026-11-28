@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { ArrowRight, BadgeCheck, CalendarDays, ClipboardCheck, Clock3, MapPin, MessageSquareText, PhoneCall, Star } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -14,11 +13,11 @@ import { WorkshopMap } from "@/components/workshop-map";
 import { formatTownList, garageFaqs, getBookingHref, getGoogleMapsHref, nearbyTowns, services, siteConfig } from "@/lib/site";
 import { blogPosts } from "@/lib/blog";
 
-export const metadata: Metadata = createPageMetadata(
-  `Car Repairs & Servicing in ${siteConfig.location}`,
-  `Basildon car mechanic for servicing, diagnostics, brakes, clutches and MOT preparation. ${siteConfig.businessName} on Timberlog Lane, ${siteConfig.region}. Call or WhatsApp to book.`,
-  "/",
-);
+export const metadata = createPageMetadata({
+  title: `Car Repairs & Servicing in ${siteConfig.location}`,
+  description: `Basildon car mechanic for servicing, diagnostics, brakes, clutches and MOT preparation. ${siteConfig.businessName} on Timberlog Lane, ${siteConfig.region}. Call or WhatsApp to book.`,
+  path: "/",
+});
 
 const processSteps = [
   {

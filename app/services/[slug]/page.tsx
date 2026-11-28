@@ -27,11 +27,11 @@ export async function generateMetadata({
     };
   }
 
-  return createPageMetadata(
-    `${service.title} in ${siteConfig.location}`,
-    `${service.shortDescription} Book ${service.title.toLowerCase()} with ${siteConfig.businessName} in ${siteConfig.location}, ${siteConfig.region}.`,
-    `/services/${service.slug}`,
-  );
+  return createPageMetadata({
+    title: `${service.title} in ${siteConfig.location}`,
+    description: `${service.shortDescription} Book ${service.title.toLowerCase()} with ${siteConfig.businessName} in ${siteConfig.location}, ${siteConfig.region}.`,
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({

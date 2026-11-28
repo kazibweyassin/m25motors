@@ -1,0 +1,54 @@
+{
+  "name": "M25 Motors - Car Repairs & Servicing in Basildon, Essex",
+  "short_name": "M25 Motors",
+  "description": "Car servicing, diagnostics and repairs in Basildon, Essex. M25 Motors & Repair Ltd on Timberlog Lane. Call or WhatsApp to book.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f4",
+  "theme_color": "#b91c1c",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["automotive", "business", "utilities"],
+  "lang": "en-GB",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "shortcuts": [
+    {
+      "name": "Book a Repair",
+      "short_name": "Book",
+      "description": "Contact M25 Motors via WhatsApp to book a repair or service",
+      "url": "/contact",
+      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Our Services",
+      "short_name": "Services",
+      "description": "View all car repair and servicing options",
+      "url": "/services",
+      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact Us",
+      "short_name": "Contact",
+      "description": "Get in touch with the garage",
+      "url": "/contact",
+      "icons": [{ "src": "/icon.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [],
+  "protocol_handlers": [
+    {
+      "protocol": "web+whatsapp",
+      "url": "https://wa.me/%s?text=Hi%20M25%20Motors%2C%20I%20would%20like%20to%20book%20a%20repair%20or%20service."
+    }
+  ]
+}

@@ -52,76 +52,100 @@ export const metadata: Metadata = {
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
+  manifest: "/manifest.json",
+  other: {
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "default",
+    "apple-mobile-web-app-title": siteConfig.businessName,
+    "theme-color": "#b91c1c",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const businessSchema = {
+  const organizationSchema = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "AutoRepair",
-        "@id": `${siteConfig.siteUrl}/#business`,
-        name: siteConfig.businessName,
-        legalName: siteConfig.legalName,
-        slogan: siteConfig.slogan,
-        url: siteConfig.siteUrl,
-        description: `${siteConfig.legalName} provides car servicing, vehicle diagnostics and repairs at its workshop in ${siteConfig.location}, ${siteConfig.region}.`,
-        areaServed: getAreaServed(),
-        image: socialImage,
-        logo: `${siteConfig.siteUrl}/icon.png`,
-        currenciesAccepted: "GBP",
-        knowsAbout: services.map((service) => service.title),
-        ...(siteConfig.email ? { email: siteConfig.email } : {}),
-        ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
-        ...(siteConfig.address ? { address: getPostalAddress() } : {}),
-        ...(siteConfig.googleBusinessProfile ? { hasMap: siteConfig.googleBusinessProfile } : {}),
-        ...(siteConfig.mapLatitude !== undefined && siteConfig.mapLongitude !== undefined
-          ? {
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: siteConfig.mapLatitude,
-                longitude: siteConfig.mapLongitude,
-              },
-            }
-          : {}),
-        ...(siteConfig.openingHours ? { openingHours: siteConfig.openingHours } : {}),
-        ...(siteConfig.googleBusinessProfile ? { sameAs: [siteConfig.googleBusinessProfile] } : {}),
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: siteConfig.phone,
-          contactType: "customer service",
-          areaServed: "GB",
-          availableLanguage: "en-GB",
+    "@type": "AutoRepair",
+    "@id": `${siteConfig.siteUrl}/#business`,
+    name: siteConfig.businessName,
+    legalName: siteConfig.legalName,
+    slogan: siteConfig.slogan,
+    url: siteConfig.siteUrl,
+    description: `${siteConfig.legalName} provides car servicing, vehicle diagnostics and repairs at its workshop in ${siteConfig.location}, ${siteConfig.region}.`,
+    areaServed: getAreaServed(),
+    image: socialImage,
+    logo: `${siteConfig.siteUrl}/icon.png`,
+    currenciesAccepted: "GBP",
+    knowsAbout: services.map((service) => service.title),
+    ...(siteConfig.email ? { email: siteConfig.email } : {}),
+    ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
+    ...(siteConfig.address ? { address: getPostalAddress() } : {}),
+    ...(siteConfig.googleBusinessProfile ? { hasMap: siteConfig.googleBusinessProfile } : {}),
+    ...(siteConfig.mapLatitude !== undefined && siteConfig.mapLongitude !== undefined
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: siteConfig.mapLatitude,
+            longitude: siteConfig.mapLongitude,
+          },
+        }
+      : {}),
+    ...(siteConfig.openingHours ? { openingHours: siteConfig.openingHours } : {}),
+    ...(siteConfig.googleBusinessProfile ? { sameAs: [siteConfig.googleBusinessProfile] } : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: siteConfig.phone,
+      contactType: "customer service",
+      areaServed: "GB",
+      availableLanguage: "en-GB",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Vehicle repair and maintenance services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.shortDescription,
+          url: `${siteConfig.siteUrl}/services/${service.slug}`,
         },
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Vehicle repair and maintenance services",
-          itemListElement: services.map((service) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: service.title,
-              description: service.shortDescription,
-              url: `${siteConfig.siteUrl}/services/${service.slug}`,
-            },
-          })),
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteConfig.siteUrl}/#website`,
-        name: siteConfig.businessName,
-        url: siteConfig.siteUrl,
-        publisher: { "@id": `${siteConfig.siteUrl}/#business` },
-        inLanguage: "en-GB",
-      },
+      })),
+    },
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.siteUrl}/#website`,
+    name: siteConfig.businessName,
+    url: siteConfig.siteUrl,
+    publisher: { "@id": `${siteConfig.siteUrl}/#business` },
+    inLanguage: "en-GB",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: `${siteConfig.siteUrl}/search?q={search_term_string}` },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
     ],
   };
 
   return (
     <html lang="en-GB" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://maps.google.com" />
+        <link rel="dns-prefetch" href="https://www.openstreetmap.org" />
+      </head>
       <body className="min-h-full bg-stone-100 text-zinc-900">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema, breadcrumbSchema]).replace(/</g, "\\u003c") }} />
         <Header />
         <main>{children}</main>
         <Footer />

@@ -19,27 +19,19 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getBlogPostBySlug(slug);
   if (!post) return { title: "Article not found" };
 
-  const base = createPageMetadata(post.title, post.description, `/blog/${post.slug}`);
-  return {
-    ...base,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `${siteConfig.siteUrl}/blog/${post.slug}`,
-      siteName: siteConfig.businessName,
-      type: "article",
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      authors: [siteConfig.businessName],
-      images: [{ url: post.image, width: 1500, height: 1000, alt: post.imageAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [post.image],
-    },
-  };
+  return createPageMetadata({
+    title: post.title,
+    description: post.description,
+    path: `/blog/${post.slug}`,
+    image: post.image,
+    imageAlt: post.imageAlt,
+    type: "article",
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt,
+    authors: [siteConfig.businessName],
+    section: post.category,
+    tags: post.model ? [post.model, "used car buying guide", "used car review UK"] : undefined,
+  });
 }
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -64,7 +56,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     articleSection: post.category,
     ...(post.model ? { keywords: [post.model, "used car buying guide", "used car review UK"] } : {}),
     author: { "@type": "AutoRepair", "@id": `${siteConfig.siteUrl}/#business`, name: siteConfig.businessName, url: siteConfig.siteUrl, address: getPostalAddress() },
-    publisher: { "@type": "AutoRepair", "@id": `${siteConfig.siteUrl}/#business`, name: siteConfig.businessName, url: siteConfig.siteUrl, logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/m25-mark.png` }, address: getPostalAddress() },
+    publisher: { "@type": "AutoRepair", "@id": `${siteConfig.siteUrl}/#business`, name: siteConfig.businessName, url: siteConfig.siteUrl, logo: { "@type": "ImageObject", url: `${siteConfig.siteUrl}/icon.png` }, address: getPostalAddress() },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
   const faqSchema = {

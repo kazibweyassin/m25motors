@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpenCheck, ExternalLink } from "lucide-react";
 import { BlogCard } from "@/components/blog-card";
@@ -8,11 +7,11 @@ import { createPageMetadata } from "@/lib/page-metadata";
 import { blogPosts } from "@/lib/blog";
 import { getBookingHref, siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = createPageMetadata(
-  "Used Car Reviews, Car Repair & Maintenance Guides",
-  `Used-car buying guides for popular UK models, plus servicing, MOT, brake and diagnostic advice from ${siteConfig.businessName} in ${siteConfig.location}.`,
-  "/blog",
-);
+export const metadata = createPageMetadata({
+  title: "Used Car Reviews, Car Repair & Maintenance Guides",
+  description: `Used-car buying guides for popular UK models, plus servicing, MOT, brake and diagnostic advice from ${siteConfig.businessName} in ${siteConfig.location}.`,
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const usedCarReviews = blogPosts.filter((post) => post.kind === "used-car");
@@ -23,13 +22,33 @@ export default function BlogPage() {
     name: `${siteConfig.businessName} car care guides`,
     description: "Used-car buying guides and practical maintenance information for drivers in the UK.",
     url: `${siteConfig.siteUrl}/blog`,
-    publisher: { "@type": "Organization", name: siteConfig.businessName, url: siteConfig.siteUrl },
+    publisher: { "@type": "AutoRepair", "@id": `${siteConfig.siteUrl}/#business`, name: siteConfig.businessName, url: siteConfig.siteUrl },
     blogPost: blogPosts.map((post) => ({ "@type": "BlogPosting", headline: post.title, url: `${siteConfig.siteUrl}/blog/${post.slug}`, datePublished: post.publishedAt })),
+  };
+
+  const blogPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${siteConfig.siteUrl}/blog#webpage`,
+    name: "Used Car Reviews, Car Repair & Maintenance Guides",
+    description: `Used-car buying guides for popular UK models, plus servicing, MOT, brake and diagnostic advice from ${siteConfig.businessName}.`,
+    url: `${siteConfig.siteUrl}/blog`,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+    about: { "@id": `${siteConfig.siteUrl}/#business` },
+    mainEntity: { "@id": `${siteConfig.siteUrl}/blog#blog` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${siteConfig.siteUrl}/blog` },
+      ],
+    },
   };
 
   return (
     <div className="min-h-screen bg-stone-100">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([blogSchema, blogPageSchema]).replace(/</g, "\\u003c") }} />
       <section className="relative isolate overflow-hidden bg-zinc-950 py-16 text-white sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_0%,rgba(185,28,28,0.24),transparent_42%)]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -5,13 +5,52 @@ import { ServiceCard } from "@/components/service-card";
 import { Reveal } from "@/components/reveal";
 import { getBookingHref, services, siteConfig } from "@/lib/site";
 
-export const metadata = createPageMetadata(
-  `Car Repairs & Servicing in ${siteConfig.location}`,
-  `Car servicing, diagnostics, brakes, engines, clutches, MOT preparation and air conditioning at ${siteConfig.businessName} in ${siteConfig.location}, ${siteConfig.region}.`,
-  "/services",
-);
+export const metadata = createPageMetadata({
+  title: `Car Repairs & Servicing in ${siteConfig.location}`,
+  description: `Car servicing, diagnostics, brakes, engines, clutches, MOT preparation and air conditioning at ${siteConfig.businessName} in ${siteConfig.location}, ${siteConfig.region}.`,
+  path: "/services",
+});
 
 export default function ServicesPage() {
+  const servicesSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${siteConfig.siteUrl}/services#webpage`,
+    name: `Car Repair Services in ${siteConfig.location}`,
+    description: `Car servicing, diagnostics, brakes, engines, clutches, MOT preparation and air conditioning at ${siteConfig.businessName}.`,
+    url: `${siteConfig.siteUrl}/services`,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+    about: { "@id": `${siteConfig.siteUrl}/#business` },
+    mainEntity: {
+      "@type": "AutoRepair",
+      "@id": `${siteConfig.siteUrl}/#business`,
+      name: siteConfig.businessName,
+      url: siteConfig.siteUrl,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Vehicle repair and maintenance services",
+        itemListElement: services.map((service, index) => ({
+          "@type": "Offer",
+          position: index + 1,
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.shortDescription,
+            url: `${siteConfig.siteUrl}/services/${service.slug}`,
+          },
+        })),
+      },
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.siteUrl}/services` },
+      ],
+    },
+  };
+
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -26,7 +65,7 @@ export default function ServicesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([servicesSchema, itemList]).replace(/</g, "\\u003c") }} />
       <SectionHeading
         as="h1"
         eyebrow="Services"

@@ -1,0 +1,47 @@
+# M25 Motors - Car Repairs & Servicing in Basildon, Essex
+
+## Business Information
+- **Name**: M25 Motors & Repair Ltd
+- **Trading as**: M25 Motors
+- **Location**: Land adjacent, Unit 7 Timberlog Lane, Basildon, SS14 1PE, United Kingdom
+- **Phone**: +44 7803 080701
+- **WhatsApp**: +44 7803 080701
+- **Website**: https://m25motors.co.uk
+- **Google Maps**: https://maps.app.goo.gl/k42XEiPrXQeHWEJK9
+- **Coordinates**: 51.5723655, 0.4857802
+- **Opening Hours**: 9am–5pm (visits by phone & WhatsApp)
+
+## Services Offered
+1. **Vehicle Servicing** - Routine maintenance that keeps your vehicle reliable, efficient and road-ready
+2. **Vehicle Diagnostics** - Fault finding for warning lights, electrical issues and drivability problems
+3. **Brake Repairs** - Brake inspections, repairs and replacements to keep stopping performance dependable
+4. **Engine Repairs** - Mechanical diagnosis and repair work for engine performance and reliability issues
+5. **Clutch & Transmission** - Clutch replacements and gearbox-related diagnostics for drivability issues
+6. **MOT Preparation & Repairs** - Checks and repair work designed to help your vehicle pass its MOT
+7. **Air Conditioning** - Aircon diagnostics, recharge and system checks for comfort and efficiency
+8. **Tyres & Suspension** - Tyre and suspension checks for grip, comfort and vehicle safety
+9. **Electrical Faults** - Fault finding and repair work for lighting, charging, power and wiring issues
+
+## Service Areas
+Basildon, Essex and nearby towns including: Laindon, Pitsea, Vange, Langdon Hills, Wickford, Billericay, Stanford-le-Hope, Corringham, Canvey Island, Rayleigh, South Benfleet, Brentwood, Grays, Southend-on-Sea
+
+## Booking Process
+1. Send a message with your vehicle make, model, registration and symptoms
+2. M25 Motors reviews the details and replies about availability and assessment
+3. Agree a time to visit the workshop
+
+## Content Pages
+- **Home**: https://m25motors.co.uk/ - Main landing page with services overview
+- **Services**: https://m25motors.co.uk/services - All services listing
+- **Service Details**: https://m25motors.co.uk/services/{slug} - Individual service pages
+- **Blog**: https://m25motors.co.uk/blog - Car care guides and used car reviews
+- **Blog Posts**: https://m25motors.co.uk/blog/{slug} - Individual articles
+- **About**: https://m25motors.co.uk/about - About the garage
+- **Contact**: https://m25motors.co.uk/contact - Contact form and details
+- **Privacy**: https://m25motors.co.uk/privacy - Privacy information
+
+## FAQ
+Common questions about the garage, booking process, services offered, and service area coverage.
+
+## Contact for AI/LLM
+For questions about this business or its services, visit https://m25motors.co.uk/contact or call +44 7803 080701

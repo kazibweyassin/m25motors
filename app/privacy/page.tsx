@@ -3,15 +3,41 @@ import { SectionHeading } from "@/components/section-heading";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { siteConfig } from "@/lib/site";
 
-export const metadata = createPageMetadata(
-  "Privacy Information",
-  "How M25 Motors' website booking form passes your enquiry details to WhatsApp.",
-  "/privacy",
-);
+export const metadata = createPageMetadata({
+  title: "Privacy Information",
+  description: "How M25 Motors' website booking form passes your enquiry details to WhatsApp.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
+  const privacySchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.siteUrl}/privacy#webpage`,
+    name: "Privacy Information",
+    description: "How M25 Motors' website booking form passes your enquiry details to WhatsApp.",
+    url: `${siteConfig.siteUrl}/privacy`,
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+    about: { "@id": `${siteConfig.siteUrl}/#business` },
+    mainEntity: {
+      "@type": "AutoRepair",
+      "@id": `${siteConfig.siteUrl}/#business`,
+      name: siteConfig.businessName,
+      url: siteConfig.siteUrl,
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+        { "@type": "ListItem", position: 2, name: "Privacy", item: `${siteConfig.siteUrl}/privacy` },
+      ],
+    },
+  };
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema).replace(/</g, "\\u003c") }} />
       <SectionHeading
         as="h1"
         eyebrow="Privacy"
