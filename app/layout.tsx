@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     images: [{ url: socialImage, width: 1200, height: 630, alt: `${siteConfig.businessName} car repairs in ${siteConfig.location}, ${siteConfig.region}` }],
   },
   icons: {
-    icon: "/m25-mark.png",
-    shortcut: "/m25-mark.png",
-    apple: "/m25-mark.png",
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
   },
 };
 
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         description: `${siteConfig.legalName} provides car servicing, vehicle diagnostics and repairs at its workshop in ${siteConfig.location}, ${siteConfig.region}.`,
         areaServed: getAreaServed(),
         image: socialImage,
-        logo: `${siteConfig.siteUrl}/m25-mark.png`,
+        logo: `${siteConfig.siteUrl}/icon.png`,
         currenciesAccepted: "GBP",
         knowsAbout: services.map((service) => service.title),
         ...(siteConfig.email ? { email: siteConfig.email } : {}),
