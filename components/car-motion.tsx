@@ -129,7 +129,7 @@ export function CarMotion() {
           aria-hidden="true"
         />
         <div className="car-showcase__topline">
-          <span className="car-showcase__brand">M25 <span>MOTORS</span></span>
+          <span className="car-showcase__brand">UK <span>TYRES</span></span>
           <motion.span
             className="car-showcase__mode"
             animate={{ opacity: active ? 1 : 0.72, y: reduceMotion || active ? 0 : 2 }}

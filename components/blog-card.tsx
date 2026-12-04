@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock3 } from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
+import { siteConfig } from "@/lib/site";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
@@ -16,7 +17,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
             className="object-cover transition duration-700 group-hover:scale-105 group-hover:brightness-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-zinc-950/10" />
-          <p className="absolute bottom-4 left-5 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-white/90">M25 Motors <span className="px-1 text-red-300">/</span> {post.category}</p>
+          <p className="absolute bottom-4 left-5 right-5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/90">{siteConfig.shortName} <span className="px-1 text-red-300">/</span> {post.category}</p>
         </div>
         <div className="space-y-3 p-5 sm:p-6">
           <div className="flex items-center gap-2 text-xs font-medium text-zinc-500">

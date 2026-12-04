@@ -28,7 +28,7 @@ const processSteps = [
   {
     icon: ClipboardCheck,
     title: "Discuss the next step",
-    text: "M25 Motors will review the details and reply about availability and how the issue should be assessed.",
+    text: `${siteConfig.businessName} will review the details and reply about availability and how the issue should be assessed.`,
   },
   {
     icon: CalendarDays,

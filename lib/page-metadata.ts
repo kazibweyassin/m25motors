@@ -72,8 +72,6 @@ export function createPageMetadata({
       title: shareTitle,
       description,
       images: [image],
-      creator: "@m25motors",
-      site: "@m25motors",
     },
     other: {
       "mobile-web-app-capable": "yes",
@@ -106,8 +104,6 @@ export function createLocalBusinessMetadata(path: string): Metadata {
       title: `${siteConfig.businessName} | Car Repairs & Servicing`,
       description: `Car servicing, diagnostics and repairs in ${siteConfig.location}, ${siteConfig.region}. Call or WhatsApp ${siteConfig.businessName} to book.`,
       images: [socialImage],
-      creator: "@m25motors",
-      site: "@m25motors",
     },
   };
 }

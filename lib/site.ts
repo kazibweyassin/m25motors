@@ -1,8 +1,9 @@
 export const GOOGLE_PROFILE_PLACEHOLDER = "[PROFILE URL]";
 
 export const siteConfig = {
-  businessName: "M25 Motors",
-  legalName: "M25 Motors & Repair Ltd",
+  businessName: "UK Tyres & Motor Repairs Ltd",
+  legalName: "UK Tyres & Motor Repairs Ltd",
+  shortName: "UK Tyres",
   slogan: "Car repairs, without the guesswork.",
   location: "Basildon",
   region: "Essex",
@@ -21,7 +22,7 @@ export const siteConfig = {
   googleReviewCount: 0,
   // Any real certifications or accreditations to surface as trust signals.
   certifications: [] as string[],
-  // Confirmed Google Maps listing for M25 Motors & Repair Ltd.
+  // Confirmed Google Maps listing for the Basildon workshop.
   googleBusinessProfile: "https://maps.app.goo.gl/k42XEiPrXQeHWEJK9",
   mapLatitude: 51.5723655,
   mapLongitude: 0.4857802,
@@ -48,12 +49,12 @@ export const nearbyTowns = [
 
 export const garageFaqs = [
   {
-    question: "Where is M25 Motors?",
+    question: `Where is ${siteConfig.businessName}?`,
     answer:
-      "M25 Motors & Repair Ltd is at Land adjacent, Unit 7 Timberlog Lane, Basildon, SS14 1PE. The workshop is in Basildon, Essex.",
+      `${siteConfig.businessName} is at Land adjacent, Unit 7 Timberlog Lane, Basildon, SS14 1PE. The workshop is in Basildon, Essex.`,
   },
   {
-    question: "Which areas does M25 Motors cover?",
+    question: `Which areas does ${siteConfig.businessName} cover?`,
     answer:
       "The garage is in Basildon and works with drivers from Laindon, Pitsea, Wickford, Billericay, Stanford-le-Hope, Canvey Island, Rayleigh, Brentwood, Grays, Southend-on-Sea and other nearby Essex towns. Call or send a WhatsApp message to confirm it can help with your vehicle.",
   },
@@ -63,9 +64,9 @@ export const garageFaqs = [
       "Send the make, model, registration and what the car is doing by WhatsApp, or call +44 7803 080701. The garage confirms a time before you visit.",
   },
   {
-    question: "Does M25 Motors carry out MOT tests?",
+    question: `Does ${siteConfig.businessName} carry out MOT tests?`,
     answer:
-      "M25 Motors prepares vehicles and carries out repairs that can affect an MOT. The official result is decided by an authorised test. Ask the garage what it can check before your test date. A preparation visit is not a guaranteed pass.",
+      `${siteConfig.businessName} prepares vehicles and carries out repairs that can affect an MOT. The official result is decided by an authorised test. Ask the garage what it can check before your test date. A preparation visit is not a guaranteed pass.`,
   },
   {
     question: "What should I tell the garage about a fault?",
@@ -332,7 +333,7 @@ export function getPhoneHref() {
   return phoneDigits ? `tel:${phoneDigits}` : undefined;
 }
 
-export function getWhatsAppHref(message = "Hi M25 Motors, I would like to book a repair or service. Please let me know your availability.") {
+export function getWhatsAppHref(message = `Hi ${siteConfig.businessName}, I would like to book a repair or service. Please let me know your availability.`) {
   const phoneDigits = (siteConfig.whatsapp || siteConfig.phone).replace(/\D/g, "");
   return phoneDigits ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}` : undefined;
 }
@@ -346,7 +347,7 @@ export function getBookingHref() {
 }
 
 export function getServiceBookingHref(serviceName: string) {
-  const message = `Hi M25 Motors, I would like to ask about ${serviceName}. Please let me know your availability.`;
+  const message = `Hi ${siteConfig.businessName}, I would like to ask about ${serviceName}. Please let me know your availability.`;
   return getWhatsAppHref(message) || "/contact";
 }
 

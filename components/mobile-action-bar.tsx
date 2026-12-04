@@ -1,5 +1,5 @@
 import { PhoneCall, MessageCircleMore } from "lucide-react";
-import { getBookingHref, getPhoneHref } from "@/lib/site";
+import { getBookingHref, getPhoneHref, siteConfig } from "@/lib/site";
 
 export function MobileActionBar() {
   const actionCount = 1 + Number(Boolean(getPhoneHref()));
@@ -17,7 +17,7 @@ export function MobileActionBar() {
           href={getBookingHref()}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Book on WhatsApp with M25 Motors"
+          aria-label={`Book on WhatsApp with ${siteConfig.businessName}`}
           className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-3 text-sm font-semibold text-white shadow-sm transition active:scale-[0.98]"
         >
           <MessageCircleMore className="h-4 w-4" />

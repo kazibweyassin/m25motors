@@ -36,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     slug: "car-servicing-schedule-uk",
     title: "Car servicing in the UK: a practical guide to schedules, checks and records",
     excerpt: "How to work out when your car needs a service, what a service may include, and which everyday checks matter between garage visits.",
-    description: "A practical UK guide to car servicing intervals, manufacturer schedules, everyday checks and service records, from M25 Motors in Basildon.",
+    description: "A practical UK guide to car servicing intervals, manufacturer schedules, everyday checks and service records, from UK Tyres & Motor Repairs Ltd in Basildon.",
     category: "Servicing",
     readingMinutes: 8,
     publishedAt,
@@ -98,7 +98,7 @@ export const blogPosts: BlogPost[] = [
         heading: "7. What to tell a garage when booking",
         paragraphs: [
           "Share the vehicle registration, make and model, current mileage, the last known service date and any dashboard reminders. Mention warning lights, noises, leaks, changes in fuel use or handling, even if they come and go. If you have the handbook or service history, bring it or photograph the relevant pages. Clear details help the garage discuss the right service and arrange a suitable time.",
-          "M25 Motors handles vehicle servicing at its Basildon workshop for drivers in Essex and nearby towns. You can read more about the available work on the vehicle servicing page, then send the vehicle details to discuss the next step.",
+          "UK Tyres & Motor Repairs Ltd handles vehicle servicing at its Basildon workshop for drivers in Essex and nearby towns. You can read more about the available work on the vehicle servicing page, then send the vehicle details to discuss the next step.",
         ],
       },
     ],
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
     slug: "mot-preparation-checklist-london",
     title: "MOT preparation checklist: what to check before the test",
     excerpt: "A useful pre-MOT checklist for tyres, lights, visibility, brakes and warning lamps, and what a garage check can and cannot tell you.",
-    description: "Prepare for an MOT with this practical UK checklist covering tyres, lights, brakes, visibility and warning lamps, with official DVSA links and advice from M25 Motors in Basildon.",
+    description: "Prepare for an MOT with this practical UK checklist covering tyres, lights, brakes, visibility and warning lamps, with official DVSA links and advice from UK Tyres & Motor Repairs Ltd in Basildon.",
     category: "MOT preparation",
     readingMinutes: 9,
     publishedAt,
@@ -195,7 +195,7 @@ export const blogPosts: BlogPost[] = [
         heading: "8. When a pre-MOT garage check helps",
         paragraphs: [
           "A pre-MOT check can be useful when the vehicle has visible wear, old advisories, a warning lamp or symptoms that might affect roadworthiness. Tell the garage about the test date, the previous MOT history and any changes you have noticed. Ask which items are being checked and request approval before any repair work is carried out.",
-          "M25 Motors provides MOT preparation and repairs at its Basildon workshop. Share the registration, mileage and symptoms to discuss whether a preparation check or a specific repair inspection is the sensible next step. The official MOT result is still determined by the authorised test.",
+          "UK Tyres & Motor Repairs Ltd provides MOT preparation and repairs at its Basildon workshop. Share the registration, mileage and symptoms to discuss whether a preparation check or a specific repair inspection is the sensible next step. The official MOT result is still determined by the authorised test.",
         ],
       },
     ],
@@ -286,7 +286,7 @@ export const blogPosts: BlogPost[] = [
         heading: "7. Help the garage understand the problem",
         paragraphs: [
           "When you contact the garage, include the vehicle make, model, registration and mileage. Describe the noise or pedal change in plain language, when it happens, whether a warning is showing and whether the car pulls or vibrates. Mention recent brake or tyre work and whether the issue started suddenly. Do not send yourself on a test drive if the car feels unsafe.",
-          "M25 Motors handles brake repairs at its Basildon workshop for drivers in Essex and nearby towns. Share the symptoms to discuss an inspection and a suitable next step.",
+          "UK Tyres & Motor Repairs Ltd handles brake repairs at its Basildon workshop for drivers in Essex and nearby towns. Share the symptoms to discuss an inspection and a suitable next step.",
         ],
       },
     ],
@@ -376,7 +376,7 @@ export const blogPosts: BlogPost[] = [
         heading: "7. Share the right information when booking",
         paragraphs: [
           "Send the registration, make and model, mileage, dashboard photo and a short description of what changed. Include any symptoms, whether the warning is steady or flashing and what the handbook advises. If the car feels unsafe or is showing a critical warning, arrange recovery or professional assistance instead of driving to an appointment.",
-          "M25 Motors handles vehicle diagnostics at its Basildon workshop for drivers in Essex and nearby towns. Share the warning and symptoms to discuss the right next step for your vehicle.",
+          "UK Tyres & Motor Repairs Ltd handles vehicle diagnostics at its Basildon workshop for drivers in Essex and nearby towns. Share the warning and symptoms to discuss the right next step for your vehicle.",
         ],
       },
     ],

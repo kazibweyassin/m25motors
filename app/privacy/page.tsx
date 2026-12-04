@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata({
   title: "Privacy Information",
-  description: "How M25 Motors' website booking form passes your enquiry details to WhatsApp.",
+  description: `How ${siteConfig.businessName} passes enquiry details from the booking form to WhatsApp.`,
   path: "/privacy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     "@type": "WebPage",
     "@id": `${siteConfig.siteUrl}/privacy#webpage`,
     name: "Privacy Information",
-    description: "How M25 Motors' website booking form passes your enquiry details to WhatsApp.",
+    description: `How ${siteConfig.businessName} passes enquiry details from the booking form to WhatsApp.`,
     url: `${siteConfig.siteUrl}/privacy`,
     inLanguage: "en-GB",
     isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
@@ -49,21 +49,21 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold text-zinc-900">Details in your message</h2>
           <p className="mt-3 leading-7 text-zinc-600">
-            The form prepares a message containing the details you enter: your name and phone number, optional email and registration, vehicle, requested service, issue description, and preferred date if supplied. The form does not send these fields to an M25 Motors website endpoint.
+            The form prepares a message containing the details you enter: your name and phone number, optional email and registration, vehicle, requested service, issue description, and preferred date if supplied. The form does not send these fields to a {siteConfig.businessName} website endpoint.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-zinc-900">Before you send</h2>
           <p className="mt-3 leading-7 text-zinc-600">
-            Selecting “Continue to WhatsApp” opens WhatsApp with that message pre-filled. WhatsApp/Meta receives the information needed to open the chat. The message is not sent to M25 Motors until you review it and press Send. WhatsApp handles data under its own terms and privacy information.
+            Selecting “Continue to WhatsApp” opens WhatsApp with that message pre-filled. WhatsApp/Meta receives the information needed to open the chat. The message is not sent to {siteConfig.businessName} until you review it and press Send. WhatsApp handles data under its own terms and privacy information.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-zinc-900">Contact the garage another way</h2>
           <p className="mt-3 leading-7 text-zinc-600">
-            You can call M25 Motors instead of using the form. Do not include information in a message that you do not want to share with the garage or WhatsApp.
+            You can call {siteConfig.businessName} instead of using the form. Do not include information in a message that you do not want to share with the garage or WhatsApp.
           </p>
           <a href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="mt-4 inline-flex items-center gap-2 font-semibold text-red-800 hover:text-red-900">
             <PhoneCall className="h-4 w-4" /> {siteConfig.phone}
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="border-t border-zinc-100 pt-5 text-sm leading-6 text-zinc-500">
-          For questions about an enquiry you have sent, contact M25 Motors using the phone number above. The garage’s postal address and a separate privacy contact have not been supplied for publication.
+          For questions about an enquiry you have sent, contact {siteConfig.businessName} using the phone number above. The garage’s postal address and a separate privacy contact have not been supplied for publication.
         </p>
       </div>
     </div>

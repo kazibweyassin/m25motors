@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const related = post.relatedServices.filter(({ slug: serviceSlug }) => Boolean(getServiceBySlug(serviceSlug)));
   const isUsedCarReview = post.kind === "used-car";
   const bookingHref = isUsedCarReview
-    ? getWhatsAppHref(`Hi M25 Motors, I am considering a used ${post.model ?? "car"}. Can you let me know whether you offer a pre-purchase inspection?`)
+    ? getWhatsAppHref(`Hi ${siteConfig.businessName}, I am considering a used ${post.model ?? "car"}. Can you let me know whether you offer a pre-purchase inspection?`)
     : getServiceBookingHref(related[0]?.title ?? "a vehicle repair");
 
   return (
@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-zinc-500"><Link href="/" className="transition-colors hover:text-red-800">Home</Link><span aria-hidden="true" className="px-2">/</span><Link href="/blog" className="transition-colors hover:text-red-800">Blog</Link><span aria-hidden="true" className="px-2">/</span><span aria-current="page" className="text-zinc-800">{post.category}</span></nav>
 
         <header className="mx-auto max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-red-800">M25 Motors <span className="px-1 text-zinc-400">/</span> {post.category}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-red-800">{siteConfig.shortName} <span className="px-1 text-zinc-400">/</span> {post.category}</p>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-zinc-950 sm:text-5xl lg:text-6xl">{post.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-zinc-600">{post.introduction}</p>
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-500">

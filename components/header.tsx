@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, PhoneCall, X } from "lucide-react";
 import { BookingLink } from "@/components/booking-link";
+import { Logo } from "@/components/logo";
 import { getBookingHref, getPhoneHref, siteConfig } from "@/lib/site";
 
 const navItems = [
@@ -21,16 +21,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/95 text-white backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        <Link href="/" className="flex items-center rounded-xl bg-white px-2 py-1 shadow-sm ring-1 ring-zinc-200 transition-shadow hover:shadow-md" aria-label="M25 Motors home">
-          <div className="relative h-9 w-[5.5rem] sm:h-11 sm:w-28">
-            <Image
-              src="/m25-mark.png"
-              alt="M25"
-              fill
-              sizes="(max-width: 640px) 96px, 112px"
-              className="object-contain"
-            />
-          </div>
+        <Link href="/" className="flex items-center rounded-xl py-0.5" aria-label={`${siteConfig.businessName} home`}>
+          <Logo labelled={false} />
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:gap-6 md:flex">

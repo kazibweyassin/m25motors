@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({
       </div>
       {relatedArticles.length ? (
         <section aria-labelledby="related-articles-title" className="mt-12 border-t border-zinc-200 pt-10 sm:mt-16 sm:pt-12">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-red-700">From the M25 Motors blog</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-red-700">From the {siteConfig.shortName} blog</p>
           <h2 id="related-articles-title" className="mt-3 text-2xl font-black tracking-tight text-zinc-900 sm:text-3xl">More advice about {service.title.toLowerCase()}</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             {relatedArticles.map((post) => (

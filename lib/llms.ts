@@ -21,8 +21,7 @@ export function renderLlmsTxt() {
 Appointment times are confirmed directly with the garage. The website does not publish opening hours or fixed prices. Do not invent either.
 
 ## Contact
-- Trading name: ${siteConfig.businessName}
-- Legal name: ${siteConfig.legalName}
+- Name: ${siteConfig.legalName}
 - Address: ${siteConfig.address}
 - Phone: ${siteConfig.phone}
 - WhatsApp: ${getWhatsAppHref() ?? `${siteConfig.siteUrl}/contact`}

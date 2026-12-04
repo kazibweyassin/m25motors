@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="UK Tyres & Motor Repairs Ltd">
+  <rect width="48" height="48" fill="#09090b"/>
+  <circle cx="24" cy="24" r="15" fill="none" stroke="#f4f4f5" stroke-width="7"/>
+  <circle cx="24" cy="24" r="15" fill="none" stroke="#09090b" stroke-width="7" stroke-dasharray="4.2 7.58" transform="rotate(12 24 24)"/>
+  <circle cx="24" cy="24" r="6.6" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+  <circle cx="24" cy="24" r="4.4" fill="#09090b"/>
+</svg>

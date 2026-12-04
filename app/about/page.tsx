@@ -15,7 +15,7 @@ const values = [
   {
     icon: Wrench,
     title: "Vehicle repairs",
-    text: "M25 Motors handles repair enquiries for common mechanical problems, including engine, brake, clutch and suspension concerns.",
+    text: `${siteConfig.businessName} handles repair enquiries for common mechanical problems, including engine, brake, clutch and suspension concerns.`,
   },
   {
     icon: ScanSearch,
@@ -30,7 +30,7 @@ const values = [
   {
     icon: ClipboardCheck,
     title: "Servicing and maintenance",
-    text: "Routine maintenance helps you keep on top of your car's service needs. Ask M25 Motors about the work required for your vehicle.",
+    text: `Routine maintenance helps you keep on top of your car's service needs. Ask ${siteConfig.businessName} about the work required for your vehicle.`,
   },
 ];
 
@@ -96,7 +96,7 @@ export default function AboutPage() {
         <div className="overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-zinc-900 p-5 text-white shadow-sm sm:rounded-[2rem] sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-red-400">Serving {siteConfig.location} and {siteConfig.region}</p>
           <p className="mt-5 text-xl leading-8 text-zinc-100">
-            Tell the garage what vehicle you have, what symptoms you have noticed and when they started. M25 Motors can discuss the appropriate next step and appointment availability.
+            Tell the garage what vehicle you have, what symptoms you have noticed and when they started. {siteConfig.businessName} can discuss the appropriate next step and appointment availability.
           </p>
         </div>
         </Reveal>

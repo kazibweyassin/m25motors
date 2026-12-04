@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import Link from "next/link";
 import { bookingButtonClass } from "@/components/booking-link";
-import { getWhatsAppHref } from "@/lib/site";
+import { getWhatsAppHref, siteConfig } from "@/lib/site";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your full name."),
@@ -44,7 +44,7 @@ export function ContactForm() {
 
   const onSubmit = (values: ContactFormValues) => {
     const message = [
-      "Hi M25 Motors, I would like to ask about a booking.",
+      `Hi ${siteConfig.businessName}, I would like to ask about a booking.`,
       `Name: ${values.name}`,
       `Phone: ${values.phone}`,
       values.email ? `Email: ${values.email}` : "",

@@ -1,4 +1,4 @@
-import { getGoogleMapsHref, getMapEmbedUrl } from "@/lib/site";
+import { getGoogleMapsHref, getMapEmbedUrl, siteConfig } from "@/lib/site";
 
 export function WorkshopMap() {
   const href = getGoogleMapsHref();
@@ -8,7 +8,7 @@ export function WorkshopMap() {
   return (
     <div className="overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-white shadow-sm">
       <iframe
-        title="Map of M25 Motors & Repair Ltd"
+        title={`Map of ${siteConfig.legalName}`}
         src={embedUrl}
         className="h-72 w-full border-0 sm:h-96"
         loading="lazy"
@@ -16,7 +16,7 @@ export function WorkshopMap() {
         allowFullScreen
       />
       <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-semibold text-zinc-900">M25 Motors & Repair Ltd</p>
+        <p className="text-sm font-semibold text-zinc-900">{siteConfig.legalName}</p>
         <a
           href={href}
           target="_blank"

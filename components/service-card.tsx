@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import type { Service } from "@/lib/site";
+import { siteConfig, type Service } from "@/lib/site";
 
 type ServiceCardProps = {
   service: Service;
@@ -20,7 +20,7 @@ export function ServiceCard({ service, featured = false }: ServiceCardProps) {
           className="object-cover transition duration-700 group-hover:scale-110 group-hover:brightness-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-zinc-950/10" />
-        <p className="absolute bottom-4 left-5 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-white/80">M25 Motors <span className="px-1 text-red-300">/</span> Basildon</p>
+        <p className="absolute bottom-4 left-5 right-5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white/80">{siteConfig.shortName} <span className="px-1 text-red-300">/</span> {siteConfig.location}</p>
       </div>
       <div className={`space-y-3 p-5 sm:space-y-4 sm:p-7 ${featured ? "md:p-8" : ""}`}>
         <div className="flex items-center justify-between gap-4">
