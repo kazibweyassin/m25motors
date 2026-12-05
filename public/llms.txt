@@ -5,7 +5,7 @@
 - **Location**: Land adjacent, Unit 7 Timberlog Lane, Basildon, SS14 1PE, United Kingdom
 - **Phone**: +44 7803 080701
 - **WhatsApp**: +44 7803 080701
-- **Website**: https://m25motors.co.uk
+- **Website**: https://www.m25motors.co.uk
 - **Google Maps**: https://maps.app.goo.gl/k42XEiPrXQeHWEJK9
 - **Coordinates**: 51.5723655, 0.4857802
 - **Opening Hours**: 9am–5pm (visits by phone & WhatsApp)
@@ -30,17 +30,17 @@ Basildon, Essex and nearby towns including: Laindon, Pitsea, Vange, Langdon Hill
 3. Agree a time to visit the workshop
 
 ## Content Pages
-- **Home**: https://m25motors.co.uk/ - Main landing page with services overview
-- **Services**: https://m25motors.co.uk/services - All services listing
-- **Service Details**: https://m25motors.co.uk/services/{slug} - Individual service pages
-- **Blog**: https://m25motors.co.uk/blog - Car care guides and used car reviews
-- **Blog Posts**: https://m25motors.co.uk/blog/{slug} - Individual articles
-- **About**: https://m25motors.co.uk/about - About the garage
-- **Contact**: https://m25motors.co.uk/contact - Contact form and details
-- **Privacy**: https://m25motors.co.uk/privacy - Privacy information
+- **Home**: https://www.m25motors.co.uk/ - Main landing page with services overview
+- **Services**: https://www.m25motors.co.uk/services - All services listing
+- **Service Details**: https://www.m25motors.co.uk/services/{slug} - Individual service pages
+- **Blog**: https://www.m25motors.co.uk/blog - Car care guides and used car reviews
+- **Blog Posts**: https://www.m25motors.co.uk/blog/{slug} - Individual articles
+- **About**: https://www.m25motors.co.uk/about - About the garage
+- **Contact**: https://www.m25motors.co.uk/contact - Contact form and details
+- **Privacy**: https://www.m25motors.co.uk/privacy - Privacy information
 
 ## FAQ
 Common questions about the garage, booking process, services offered, and service area coverage.
 
 ## Contact for AI/LLM
-For questions about this business or its services, visit https://m25motors.co.uk/contact or call +44 7803 080701
+For questions about this business or its services, visit https://www.m25motors.co.uk/contact or call +44 7803 080701

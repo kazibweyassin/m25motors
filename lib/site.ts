@@ -26,7 +26,7 @@ export const siteConfig = {
   googleBusinessProfile: "https://maps.app.goo.gl/k42XEiPrXQeHWEJK9",
   mapLatitude: 51.5723655,
   mapLongitude: 0.4857802,
-  siteUrl: "https://m25motors.co.uk",
+  siteUrl: "https://www.m25motors.co.uk",
   serviceArea: "Basildon, Essex and nearby towns",
 };
 
